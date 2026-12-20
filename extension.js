@@ -16,7 +16,17 @@ const GUARDED_COMMANDS = [
 function targetSession(args) {
   const active = vscode.debug.activeDebugSession;
   const id = args.find((arg) => arg?.sessionId)?.sessionId ?? active?.id;
-  return { id, name: id === active?.id ? active?.name : undefined };
+  return { id, name: id === active?.id ? launchName(active) : undefined };
+}
+
+/**
+ * The name from launch.json. Some debuggers run the program in a child session
+ * with a generated name such as `server.js [1234] « Server`.
+ * @param {vscode.DebugSession | undefined} session
+ */
+function launchName(session) {
+  while (session?.parentSession) session = session.parentSession;
+  return session?.name;
 }
 
 /**

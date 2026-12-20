@@ -2,7 +2,7 @@
   "name": "confirm-debug-stop",
   "displayName": "Confirm Debug Stop",
   "description": "Asks for confirmation before stopping, disconnecting, or restarting a debug session.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "KollinMurphy",
   "private": true,
   "license": "UNLICENSED",

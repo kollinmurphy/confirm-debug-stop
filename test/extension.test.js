@@ -56,7 +56,7 @@ suite('Confirm Debug Stop', () => {
     answerWith(cancel);
     await vscode.commands.executeCommand(STOP);
     await settle();
-    assert.equal(prompts.length, 1);
+    assert.deepEqual(prompts, ['Stop debugging "Loop"?']);
     assert.ok(isRunning());
   });
 
