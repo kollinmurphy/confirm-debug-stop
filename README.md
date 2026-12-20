@@ -85,4 +85,7 @@ changelog, then push a matching tag such as `v0.1.1`. That publishes to the VS
 Code Marketplace and Open VSX, then creates a GitHub release with the `.vsix`
 attached.
 
-Publishing needs two repository secrets: `VSCE_PAT` and `OVSX_PAT`.
+The Marketplace step uses
+[trusted publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing),
+so it needs a policy for `release.yml` on the publisher instead of a token. Open
+VSX needs an `OVSX_PAT` repository secret.

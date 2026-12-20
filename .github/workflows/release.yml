@@ -59,6 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write # Trusted publishing to the VS Marketplace
 
     steps:
       - name: Check out repository
@@ -80,9 +81,7 @@ jobs:
 
       # Skipping duplicates lets a failed release be rerun after one store succeeds.
       - name: Publish to VS Marketplace
-        run: npx vsce publish --packagePath confirm-debug-stop.vsix --skip-duplicate
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx vsce publish --packagePath confirm-debug-stop.vsix --skip-duplicate --oidc
 
       - name: Publish to Open VSX
         run: npx ovsx publish confirm-debug-stop.vsix --skip-duplicate
