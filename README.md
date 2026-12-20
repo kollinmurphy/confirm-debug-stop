@@ -4,6 +4,8 @@ A VS Code extension that asks for confirmation before you stop a debug session,
 so a stray click on the debug toolbar doesn't kill it. It covers the toolbar
 button, the Run menu, and the keyboard shortcut.
 
+![VS Code with a dialog asking whether to stop debugging Server, with Cancel and Stop buttons](images/prompt.jpg)
+
 ## Settings
 
 | Setting | Default | Asks before |
@@ -11,6 +13,8 @@ button, the Run menu, and the keyboard shortcut.
 | `confirmDebugStop.stop` | `true` | Stopping a session |
 | `confirmDebugStop.disconnect` | `true` | Disconnecting from an attached session |
 | `confirmDebugStop.restart` | `false` | Restarting a session |
+
+![The Confirm Debug Stop: Stop checkbox in the VS Code settings editor](images/settings.jpg)
 
 ## Install
 
