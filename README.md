@@ -37,6 +37,13 @@ Restart is off by default. It was never the problem.
 
 ## Install
 
+Get it from the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=KollinMurphy.confirm-debug-stop)
+or [Open VSX](https://open-vsx.org/extension/KollinMurphy/confirm-debug-stop), or
+search for "Confirm Debug Stop" in the Extensions view.
+
+### From source
+
 Needs Node.js and the `code` command on your `PATH`.
 
 ```bash
@@ -73,5 +80,9 @@ and you'll be back to living dangerously.
 ## CI
 
 GitHub Actions checks types, runs the tests, and packages the extension on every
-push and pull request. Pushing a `v*` tag also creates a GitHub release with the
-`.vsix` attached. Nothing is published to the Marketplace.
+push and pull request. To release, update the version in `package.json` and the
+changelog, then push a matching tag such as `v0.1.1`. That publishes to the VS
+Code Marketplace and Open VSX, then creates a GitHub release with the `.vsix`
+attached.
+
+Publishing needs two repository secrets: `VSCE_PAT` and `OVSX_PAT`.

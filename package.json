@@ -4,12 +4,23 @@
   "description": "Asks for confirmation before stopping, disconnecting, or restarting a debug session.",
   "version": "0.1.1",
   "publisher": "KollinMurphy",
-  "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/kollinmurphy/confirm-debug-stop.git"
   },
+  "bugs": {
+    "url": "https://github.com/kollinmurphy/confirm-debug-stop/issues"
+  },
+  "homepage": "https://github.com/kollinmurphy/confirm-debug-stop#readme",
+  "pricing": "Free",
+  "keywords": [
+    "debug",
+    "debugger",
+    "confirm",
+    "stop",
+    "restart"
+  ],
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -26,7 +37,8 @@
   "files": [
     "extension.js",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "contributes": {
     "configuration": {
@@ -53,7 +65,7 @@
   "scripts": {
     "check-types": "tsc",
     "test": "vscode-test",
-    "package": "vsce package --skip-license --out confirm-debug-stop.vsix",
+    "package": "vsce package --out confirm-debug-stop.vsix",
     "install-local": "npm run package && code --install-extension confirm-debug-stop.vsix --force"
   },
   "devDependencies": {
@@ -63,6 +75,7 @@
     "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "mocha": "^12.0.3",
+    "ovsx": "^1.5.0",
     "typescript": "^7.1.2"
   }
 }
